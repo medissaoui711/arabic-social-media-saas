@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -31,24 +31,7 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Export resolved dependency lock
-        uses: actions/upload-artifact@v4
-        with:
-          name: generated-package-lock
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 1
-      - name: Commit generated dependency lock
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "build: add npm dependency lockfile"
-            git push
-          fi
+        run: npm ci --no-audit --no-fund
       - name: Create restricted runtime database role
         run: |
           PGPASSWORD=${{ github.run_id }}-postgres-ci psql "postgresql://postgres_admin:${{ github.run_id }}-postgres-ci@localhost:5432/arabic_social_saas" -v ON_ERROR_STOP=1 -c "CREATE ROLE app_user LOGIN PASSWORD '${{ github.run_id }}-app-ci' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS"
