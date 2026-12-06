@@ -11,6 +11,18 @@ describe.skipIf(!run)("PostgreSQL tenant isolation",()=>{
   await prisma.workspace.deleteMany({where:{id:{in:[workspaceA,workspaceB]}}});
   await prisma.user.deleteMany({where:{id:userId}});
  });
+ it("protects audit and schedule history from parent deletion",async()=>{
+  const constraints=await prisma.$queryRaw<Array<{constraint_name:string;delete_rule:string}>>`
+   SELECT constraint_name,delete_rule
+   FROM information_schema.referential_constraints
+   WHERE constraint_name IN ('audit_events_workspace_id_fkey','schedule_event_job_fk')
+   ORDER BY constraint_name
+  `;
+  expect(constraints).toEqual([
+   {constraint_name:"audit_events_workspace_id_fkey",delete_rule:"RESTRICT"},
+   {constraint_name:"schedule_event_job_fk",delete_rule:"RESTRICT"}
+  ]);
+ });
  it("isolates workspace rows and clears transaction-local context on pooled connections",async()=>{
   const role=await prisma.$queryRaw<Array<{rolsuper:boolean;rolbypassrls:boolean}>>`SELECT rolsuper,rolbypassrls FROM pg_roles WHERE rolname=current_user`;
   expect(role[0]?.rolsuper).toBe(false);
