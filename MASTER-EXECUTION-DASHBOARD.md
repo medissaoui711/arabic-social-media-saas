@@ -3,7 +3,7 @@
 **Repository:** https://github.com/medissaoui711/arabic-social-media-saas  
 **Canonical branch:** `main`  
 **Last updated:** 2026-12-06  
-**Owner:** Human project owner retains final phase acceptance and production authority.
+**Project ownership and authority:** One project owner only. That owner is the sole authority for project-level decisions, phase acceptance, scope changes and production authorization. Product workspace roles are application-level permissions and do not create additional project owners.
 
 > This dashboard is the single execution plan and status source. It follows the owner's explicit Phase 00–16 plan exactly. Statuses reflect repository evidence, not intention. A phase is not owner-accepted merely because its work is marked complete.
 
@@ -22,7 +22,7 @@
 ### What is already built in the repository
 
 - **Application foundation:** Next.js 15, TypeScript, Arabic-first RTL interface, login/setup screens, dashboard shell, and `/api/v1` API structure.
-- **Identity and access:** first-owner bootstrap, Argon2id password hashing, opaque database-backed sessions, login throttling, workspace membership and server-side RBAC.
+- **Identity and access:** first-owner bootstrap, Argon2id password hashing, opaque database-backed sessions, login throttling, explicit all-device session revocation, workspace membership and server-side RBAC.
 - **Tenant isolation:** PostgreSQL forced RLS, transaction-local tenant context, restricted runtime database role, workspace-scoped APIs and last-owner protections.
 - **Content and media:** content create/list/edit/status flows; secure media upload/list/download with signature validation, size limits, private local storage and SHA-256 metadata.
 - **Calendar and social records:** internal scheduling records, timezone/DST handling, idempotency, due-work claiming and internal social-account metadata CRUD. These do not publish to social networks.
@@ -39,7 +39,7 @@
 
 1. **Phase 02:** close environment/runtime acceptance beyond the successful CI migration and build checks.
 2. **Phase 03:** perform responsive browser verification of the Arabic RTL screens and interaction states.
-3. **Phase 04:** complete password recovery and full session lifecycle hardening.
+3. **Phase 04:** password recovery remains open; implement and verify all-device session revocation and stale/disabled-session cleanup.
 4. **Phase 05:** extend and independently verify tenant-isolation and authorization integration scenarios beyond the CI pass.
 5. **Phase 06:** complete end-to-end content lifecycle and error-path verification.
 6. **Phase 07:** validate media runtime behavior, storage failure handling and operational constraints; malware scanning/transcoding remain out of scope unless separately approved.
@@ -62,7 +62,7 @@
 | 01 | Engineering Architecture and Module Boundaries | **IN PROGRESS** | Architecture foundation, module boundaries, domain/API/security/testing proposals and ADR register are committed; implementation alignment and owner acceptance remain open. |
 | 02 | Project Foundation, Environments, Database, CI, and API | **IN PROGRESS** | Next.js/TypeScript scaffold, PostgreSQL schema/RLS migrations, local Compose database, API foundation and CI are committed. Run #106 successfully generated Prisma, applied migrations and completed unit tests, TypeScript, lint and production build; broader runtime/environment acceptance remains open. |
 | 03 | Arabic RTL Responsive Web Interface | **IN PROGRESS** | Arabic RTL login, first-owner setup and content dashboard are implemented; responsive browser verification pending. |
-| 04 | Authentication, Sessions, and RBAC | **IN PROGRESS** | Argon2id password hashing, one-time owner bootstrap, opaque DB-backed sessions, persistent login throttling, origin checks and server-side role checks are implemented; password recovery and full session lifecycle hardening remain. |
+| 04 | Authentication, Sessions, and RBAC | **IN PROGRESS** | Argon2id password hashing, one-time owner bootstrap, opaque DB-backed sessions, persistent login throttling, origin checks and server-side role checks are implemented. This branch adds stale/expired/disabled-session cleanup and a protected all-device logout endpoint; password recovery remains open pending an approved recovery-delivery provider and process. Branch CI verification and owner acceptance are pending. |
 | 05 | Users, Workspaces, Memberships, and Tenant Isolation | **IN PROGRESS** | User/workspace/membership schema, membership-based workspace access, forced RLS, transaction-local tenant context, database-enforced content authorship and last-owner-safe role/removal APIs are implemented. Automated tests execute successfully in CI; broader adversarial and independent tenant-isolation acceptance remains open. |
 | 06 | Content Studio and Content Lifecycle | **IN PROGRESS** | Workspace-scoped content create/list/edit/status APIs, Arabic UI, approved status validation and audit events are implemented; end-to-end verification pending. |
 | 07 | Secure Media Management | **IN PROGRESS** | Workspace-scoped upload/list/download APIs, file-signature validation, SHA-256 integrity metadata, local private storage and RLS metadata are implemented; runtime validation pending. |
