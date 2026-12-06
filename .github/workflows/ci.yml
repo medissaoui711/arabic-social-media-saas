@@ -34,7 +34,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Create restricted runtime database role
         run: |
-          PGPASSWORD=${{ github.run_id }}-postgres-ci psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE app_user LOGIN PASSWORD '${{ github.run_id }}-app-ci' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS"
+          PGPASSWORD=${{ github.run_id }}-postgres-ci psql "postgresql://postgres_admin:${{ github.run_id }}-postgres-ci@localhost:5432/arabic_social_saas" -v ON_ERROR_STOP=1 -c "CREATE ROLE app_user LOGIN PASSWORD '${{ github.run_id }}-app-ci' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS"
       - name: Generate Prisma client
         run: npm run db:generate
       - name: Apply database migrations
