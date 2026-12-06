@@ -154,7 +154,7 @@ model ScheduleEvent {
   toStatus ScheduleStatus @map("to_status")
   detail Json @default("{}")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  schedule ScheduleJob @relation(fields: [workspaceId, scheduleId], references: [workspaceId, id], onDelete: Cascade)
+  schedule ScheduleJob @relation(fields: [workspaceId, scheduleId], references: [workspaceId, id], onDelete: Restrict)
   @@index([workspaceId, scheduleId, createdAt])
   @@map("schedule_events")
 }
@@ -181,7 +181,7 @@ model AuditEvent {
   targetId String? @map("target_id") @db.Uuid
   metadata Json @default("{}")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
   actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
   @@index([workspaceId, createdAt(sort: Desc)])
   @@map("audit_events")
