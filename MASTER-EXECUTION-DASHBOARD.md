@@ -3,7 +3,7 @@
 **Repository:** https://github.com/medissaoui711/arabic-social-media-saas  
 **Canonical branch:** `main`  
 **Last updated:** 2026-12-06  
-**Owner:** Human project owner retains final phase acceptance and production authority.
+**Project ownership and authority:** One project owner only. That owner is the sole authority for project-level decisions, phase acceptance, scope changes and production authorization. Product workspace roles are application-level permissions and do not create additional project owners.
 
 > This dashboard is the single execution plan and status source. It follows the owner's explicit Phase 00–16 plan exactly. Statuses reflect repository evidence, not intention. A phase is not owner-accepted merely because its work is marked complete.
 
@@ -22,7 +22,7 @@
 ### What is already built in the repository
 
 - **Application foundation:** Next.js 15, TypeScript, Arabic-first RTL interface, login/setup screens, dashboard shell, and `/api/v1` API structure.
-- **Identity and access:** first-owner bootstrap, Argon2id password hashing, opaque database-backed sessions, login throttling, workspace membership and server-side RBAC.
+- **Identity and access:** first-owner bootstrap, Argon2id password hashing, opaque database-backed sessions, login throttling, explicit all-device session revocation, workspace membership and server-side RBAC.
 - **Tenant isolation:** PostgreSQL forced RLS, transaction-local tenant context, restricted runtime database role, workspace-scoped APIs and last-owner protections.
 - **Content and media:** content create/list/edit/status flows; secure media upload/list/download with signature validation, size limits, private local storage and SHA-256 metadata.
 - **Calendar and social records:** internal scheduling records, timezone/DST handling, idempotency, due-work claiming and internal social-account metadata CRUD. These do not publish to social networks.
@@ -39,7 +39,7 @@
 
 1. **Phase 02:** close environment/runtime acceptance beyond the successful CI migration and build checks.
 2. **Phase 03:** perform responsive browser verification of the Arabic RTL screens and interaction states.
-3. **Phase 04:** complete password recovery and full session lifecycle hardening.
+3. **Phase 04:** password recovery remains open; implement and verify all-device session revocation and stale/disabled-session cleanup.
 4. **Phase 05:** extend and independently verify tenant-isolation and authorization integration scenarios beyond the CI pass.
 5. **Phase 06:** complete end-to-end content lifecycle and error-path verification.
 6. **Phase 07:** validate media runtime behavior, storage failure handling and operational constraints; malware scanning/transcoding remain out of scope unless separately approved.
